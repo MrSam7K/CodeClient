@@ -383,7 +383,7 @@ public class CodeClient implements ClientModInitializer {
         }
         if (CodeClient.location instanceof Spawn spawn && MC.getNetworkHandler() != null && spawn.consumeHasJustJoined()) {
             if (autoJoin == AutoJoin.PLOT) {
-                MC.getNetworkHandler().sendChatCommand("join " + Config.getConfig().AutoJoinPlotId);
+                MC.getNetworkHandler().sendChatCommand(Config.getConfig().AutoJoinPlotState.command + " " + Config.getConfig().AutoJoinPlotId);
                 autoJoin = AutoJoin.NONE;
             } else if (Config.getConfig().AutoFly) {
                 MC.getNetworkHandler().sendChatCommand("fly");

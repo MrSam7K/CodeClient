@@ -42,6 +42,7 @@ public class Config {
     public Node AutoNode = Node.None;
     public boolean AutoJoinPlot = false;
     public int AutoJoinPlotId = 0;
+    public JoinPlotState AutoJoinPlotState = JoinPlotState.PLAY;
     public CharSetOption FileCharSet = CharSetOption.UTF_8;
     public boolean InvisibleBlocksInDev = false;
     public boolean AutoFly = false;
@@ -133,6 +134,7 @@ public class Config {
             object.addProperty("AutoNode", AutoNode.name());
             object.addProperty("AutoJoinPlot", AutoJoinPlot);
             object.addProperty("AutoJoinPlotId", AutoJoinPlotId);
+            object.addProperty("AutoJoinPlotState", AutoJoinPlotState.name());
             object.addProperty("FileCharSet", FileCharSet.name());
             object.addProperty("InvisibleBlocksInDev", InvisibleBlocksInDev);
             object.addProperty("AutoFly", AutoFly);
@@ -350,6 +352,18 @@ public class Config {
                                                 opt -> AutoJoinPlotId = opt
                                         )
                                         .controller(IntegerFieldControllerBuilder::create)
+                                        .build())
+                                .option(Option.createBuilder(JoinPlotState.class)
+                                        .name(Text.translatable("codeclient.config.autojoin.plotState"))
+                                        .description(OptionDescription.createBuilder()
+                                                .text(Text.translatable("codeclient.config.autojoin.plotState.description"))
+                                                .build())
+                                        .binding(
+                                                JoinPlotState.PLAY,
+                                                () -> AutoJoinPlotState,
+                                                opt -> AutoJoinPlotState = opt
+                                        )
+                                        .controller(stateOption -> () -> new EnumController<>(stateOption, JoinPlotState.class))
                                         .build())
                                 .build())
                         //</editor-fold>
@@ -1007,6 +1021,18 @@ public class Config {
 
         Node(String prepend) {
             this.prepend = prepend;
+        }
+    }
+
+    public enum JoinPlotState {
+        PLAY("join"),
+        BUILD("build"),
+        DEV("dev");
+
+        public final String command;
+
+        JoinPlotState(String command) {
+            this.command = command;
         }
     }
 
